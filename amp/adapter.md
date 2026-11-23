@@ -59,14 +59,13 @@ from the owner's routing table:
 | Role | Upstream role | Model and effort |
 | --- | --- | --- |
 | `code` | `poteto-agent` for feature, refactoring, bug fix, perf issue, hillclimb | Opus 5.5, high |
-| `hardest` | `poteto-agent` for the hardest changes | Fable 5.2, high |
+| `hardest` | `poteto-agent` on Fable, only when the user named Fable for the task or two `code` runs of the same brief failed its check | Fable 5.2, high |
 | `mechanical` | `poteto-agent` for trivial mechanical edits | Haiku 5.5, medium |
 | `judgment` | judgment and prose | Opus 5.5, medium |
 | `swarm-worker` | swarm workers and verification | Sonnet 5.5, medium |
-| `history-search` | recall history search, reflect tooling | Haiku 5.5, low, report only |
+| `history-search` | recall history search | Haiku 5.5, low, report only |
 | `comment-sicko` | Comment Sicko | Sonnet 5.5, medium, report only |
-| `reviewer` | reflect reviewers and synthesizer | Opus 5.5, medium, report only |
-| `panel-fable`, `panel-opus`, `panel-sonnet` | one seat each on arena, architect, and interrogate panels | Fable 5.2 high, Opus 5.5 medium, Sonnet 5.5 high |
+| `panel-fable`, `panel-opus`, `panel-sonnet` | one seat each on arena and interrogate panels, including upstream's Gemini seat | Fable 5.2 high, Opus 5.5 medium, Sonnet 5.5 high |
 | `judge` | arena cross-judge | Fable 5.2, high, report only |
 
 Use this table instead of upstream's model slugs, `/setup-pstack` rule, and
@@ -86,6 +85,11 @@ run at the same time, so keep their writes disjoint. Report-only agents return a
 report; the parent decides and applies accepted changes. Use `Task` for helpers
 no role covers; Task workers run on the session's model. Do not launch agents
 through shell CLI commands.
+
+Upstream starts every kickoff with `Read <path>/worker.md before anything else.`
+Keep that line first in each `pstack_agent` brief and each Task prompt, with the
+absolute path of `pstack:poteto-mode`'s folder. Its rules decide how an agent
+works. They grant no permission; the Authorization section below still holds.
 
 Separate threads do not inherit code, uncommitted changes, loaded skills, or
 running processes. Establish the exact revision, file transfer, environment, and

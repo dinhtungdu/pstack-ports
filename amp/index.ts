@@ -45,16 +45,15 @@ type Route = {
 // high, Opus at high for code and medium for judgment.
 export const routes: Record<string, Route> = {
 	code: { ...opus, effort: 'high', poteto: true, use: 'poteto-agent for code in a playbook step: feature, refactoring, bug fix, perf issue, hillclimb' },
-	hardest: { ...fable, effort: 'high', poteto: true, use: 'poteto-agent for the hardest changes: cross-cutting design, gnarly concurrency, subtle algorithms' },
+	hardest: { ...fable, effort: 'high', poteto: true, use: 'poteto-agent on Fable, only when the user named Fable for the task or two code runs of the same brief failed its check' },
 	mechanical: { ...haiku, effort: 'medium', poteto: true, use: 'poteto-agent for trivial mechanical edits' },
 	judgment: { ...opus, effort: 'medium', use: 'judgment and prose' },
 	'swarm-worker': { ...sonnet, effort: 'medium', use: 'swarm workers and verification' },
-	'history-search': { ...haiku, effort: 'low', readOnly: true, use: 'recall history search and reflect tooling' },
+	'history-search': { ...haiku, effort: 'low', readOnly: true, use: 'recall history search' },
 	'comment-sicko': { ...sonnet, effort: 'medium', readOnly: true, use: 'Comment Sicko, report only' },
-	reviewer: { ...opus, effort: 'medium', readOnly: true, use: 'reflect reviewers and synthesizer' },
-	'panel-fable': { ...fable, effort: 'high', use: 'Fable seat on arena, architect, and interrogate panels' },
-	'panel-opus': { ...opus, effort: 'medium', use: 'Opus seat on arena, architect, and interrogate panels' },
-	'panel-sonnet': { ...sonnet, effort: 'high', use: 'Sonnet seat on arena, architect, and interrogate panels' },
+	'panel-fable': { ...fable, effort: 'high', use: 'Fable seat on arena and interrogate panels' },
+	'panel-opus': { ...opus, effort: 'medium', use: 'Opus seat on arena and interrogate panels' },
+	'panel-sonnet': { ...sonnet, effort: 'high', use: 'Sonnet seat on arena and interrogate panels' },
 	judge: { ...fable, effort: 'high', readOnly: true, use: 'arena cross-judge' },
 }
 

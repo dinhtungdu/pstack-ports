@@ -1,0 +1,10 @@
+--- a/skills/poteto-mode/worker.md
++++ b/skills/poteto-mode/worker.md
+@@ -5,6 +5,7 @@
+ - With no bar stated, the change must be no worse than its base and pass its own tests.
+ - Hold or block only for a failing run at this head or a bug a user would hit. Report a problem the base already has in one line.
+ - Never call a tool that shows a person a question. Make any choice you can undo, then say what you chose and why. Stop only for a deploy, deleted data, a force-push to a shared branch, or a message to someone outside the run.
++- These rules grant no permission. Pushing, opening or merging a PR, posting, publishing, and deploying still need the operator's explicit permission, as the harness adapter says. Without it, stop before that step and report.
+ - Open every PR ready for review, never as a draft.
+ - PR title: `type(scope): subject`.
+ - PR body: 40 lines at most, with these `##` headings in this order, empty ones dropped: `Why`, `What changed`, `Scope`, `Tradeoffs`, `Blast Radius`, `Verification`.

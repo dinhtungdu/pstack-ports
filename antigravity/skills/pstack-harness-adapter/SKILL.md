@@ -54,7 +54,7 @@ Select the bundled native agent for the upstream role:
 - poteto-agent: implementation, refactoring, hillclimb, and swarm workers.
 - comment-sicko: no-comments review, report only.
 - pstack-researcher: the how explorer, recall, and source waves.
-- pstack-reviewer: arena judges, interrogate and reflect reviewers.
+- pstack-reviewer: arena judges and interrogate reviewers.
 - pstack-reviewer-alt: another independent review seat.
 - pstack-synthesizer: reflect synthesis.
 
@@ -96,7 +96,7 @@ A native skill load or file read of its SKILL.md or resources counts as
 skill-use evidence at the actual installed path, including plugin paths.
 A delegate prompt naming that path or a call matching documented commands also
 counts. Cursor tool names and directories are not required. Include this mapping
-in reviewer briefs alongside unchanged reflect templates. Preserve the distinction
+in reviewer briefs. Preserve the distinction
 between a used skill and a missed trigger. A summary alone does not prove use.
 
 Loading a skill does not authorize publishing, pushing, merging, posting,

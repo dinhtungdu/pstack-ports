@@ -20,7 +20,7 @@ test('both bundles preserve all 56 pinned bodies, the harness adapter skill, and
   const sourceFiles = (await readdir(resolve(root, 'upstream/skills'), { recursive: true, withFileTypes: true }))
     .filter(entry => entry.isFile())
     .map(entry => resolve(entry.parentPath, entry.name).slice(resolve(root, 'upstream/skills').length + 1))
-  assert.equal(sourceFiles.filter(path => path.startsWith('poteto-mode/playbooks/') && path.endsWith('.md')).length, 23)
+  assert.equal(sourceFiles.filter(path => path.startsWith('poteto-mode/playbooks/') && path.endsWith('.md')).length, 22)
   for (const harness of ['antigravity', 'opencode']) {
     assert.deepEqual((await readdir(resolve(root, harness, 'skills'))).sort(), skillIds)
     const adapter = await read(`${harness}/ADAPTER.md`)
