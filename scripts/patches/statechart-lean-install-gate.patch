@@ -1,0 +1,13 @@
+--- a/skills/statechart/scripts/lean/run.ts
++++ b/skills/statechart/scripts/lean/run.ts
+@@ -234,6 +234,10 @@
+       signal: input.signal,
+     });
+     if (where.status !== 0 && !where.error) {
++      if (process.env.PSTACK_ALLOW_INSTALL !== "1")
++        throw new Error(
++          `Cannot find Lean ${wanted}: automatic dependency installation is disabled. Set LEAN_SYSROOT to a ${wanted} toolchain, or put lean and lake ${wanted} on PATH. Or approve the download and run with PSTACK_ALLOW_INSTALL=1 to run: mise install ${toolSpec}`,
++        );
+       const installed = await runChild({
+         file: "mise",
+         args: ["install", toolSpec],

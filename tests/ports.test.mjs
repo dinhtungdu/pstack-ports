@@ -15,8 +15,8 @@ const roles = JSON.parse(await read('agents.json'))
 const adapterId = 'pstack-harness-adapter'
 const skillIds = [...names, adapterId].sort()
 
-test('both bundles preserve all 56 pinned bodies, the harness adapter skill, and complete skill resources', async () => {
-  assert.equal(names.length, 56)
+test('both bundles preserve all 57 pinned bodies, the harness adapter skill, and complete skill resources', async () => {
+  assert.equal(names.length, 57)
   const sourceFiles = (await readdir(resolve(root, 'upstream/skills'), { recursive: true, withFileTypes: true }))
     .filter(entry => entry.isFile())
     .map(entry => resolve(entry.parentPath, entry.name).slice(resolve(root, 'upstream/skills').length + 1))
@@ -62,6 +62,7 @@ test('statechart refuses dependency installation by default in every bundle', as
     await writeFile(resolve(bin, 'mise'), '#!/bin/sh\nprintf "%s\\n" "$*" >> "$COMMAND_LOG"\nprintf "not installed\\n" >&2\nexit 1\n', { mode: 0o755 })
     await writeFile(resolve(scratch, 'Flow.tla'), '---- MODULE Flow ----\nVARIABLE x\nInit == x = 0\nNext == x\' = 1 - x\n====\n')
     await writeFile(resolve(scratch, 'Flow.cfg'), 'INIT Init\nNEXT Next\n')
+    await writeFile(resolve(scratch, 'Proof.lean'), 'theorem one : 1 = 1 := rfl\n')
     const env = { ...process.env, PATH: `${bin}:${dirname(process.execPath)}:/usr/bin:/bin`, COMMAND_LOG: log, XDG_CACHE_HOME: cache, TLA2TOOLS: '', JAVA: '', PSTACK_ALLOW_INSTALL: '' }
     for (const harness of ['amp', 'antigravity', 'opencode']) {
       const result = spawnSync(resolve(root, harness, 'skills/statechart/scripts/statechart'), ['Flow.tla', '--out', `chart-${harness}`], {
@@ -69,6 +70,11 @@ test('statechart refuses dependency installation by default in every bundle', as
       })
       assert.equal(result.status, 2, result.error?.message ?? result.stderr)
       assert.match(result.stderr, /automatic dependency installation is disabled/)
+      const lean = spawnSync(resolve(root, harness, 'skills/statechart/scripts/statechart'), ['Proof.lean', 'one', '--out', `chart-lean-${harness}`], {
+        cwd: scratch, env, encoding: 'utf8', timeout: 10000,
+      })
+      assert.equal(lean.status, 2, lean.error?.message ?? lean.stderr)
+      assert.match(lean.stderr, /Cannot find Lean v4\.34\.1: automatic dependency installation is disabled/)
     }
     assert.match(await readFile(log, 'utf8'), /^where\b/m)
     assert.doesNotMatch(await readFile(log, 'utf8'), /^install\b/m)

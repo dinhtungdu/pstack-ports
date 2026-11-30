@@ -1,7 +1,7 @@
 # pstack for Amp
 
 Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack)
-engineering workflows and principles, ported from Cursor to Amp. It registers 56
+engineering workflows and principles, ported from Cursor to Amp. It registers 57
 skills named `pstack:<name>`. The skill bodies are upstream's text, unchanged.
 It is built in [pstack-ports](https://github.com/dinhtungdu/pstack-ports), whose README names the upstream
 version and commit.
@@ -15,7 +15,7 @@ your message makes the agent load that skill.
 Only 14 skills are in the skill list every thread sees, the ones an agent should
 pick from the situation alone: poteto-mode, poteto-help, how, why, teach,
 recall, tdd, unslop, technical-writing, typescript-best-practices,
-benchmark-checklist, blast-radius, interrogate, and statechart. The other 42,
+benchmark-checklist, blast-radius, interrogate, and statechart. The other 43,
 including every `principle-*` leaf, load by name when a skill or you name them.
 Upstream hides them the same way in Cursor.
 
@@ -41,7 +41,7 @@ These Cursor parts are not shipped, because Amp has no equivalent:
 - Custom Modes, `/loop`, Bugbot, cloud agents, and the `cursor-team-kit` plugin.
 - The Cursor README, logo, harness guide, and statechart test suite.
 
-Three upstream scripts are patched so they never install into the plugin or call
+Four upstream scripts are patched so they never install into the plugin or call
 a worktree safe to delete. The patches are in
 [`scripts/patches/`](https://github.com/dinhtungdu/pstack-ports/tree/main/scripts/patches) in pstack-ports.
 

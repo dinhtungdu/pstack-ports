@@ -145,9 +145,16 @@ to 22.x or 23.6 or later, Bun 1.1.5 or later, or Deno 2. Model checking needs
 Java 11 or later and TLC (`tla2tools.jar`). The first-run mise install of Java
 and TLC is off, which overrides the skill text: use provisioned `TLA2TOOLS` and
 `JAVA` paths, or get approval for the downloads before setting
-`PSTACK_ALLOW_INSTALL=1` for one command. Rendering per `references/render.md`
-needs `pele@1.9.0` from npm; install it only with approval, in task-owned
-scratch outside the repository and the plugin. The statechart test suite is not
+`PSTACK_ALLOW_INSTALL=1` for one command. Lean 4 charts need Lean and Lake
+v4.34.1 from `LEAN_SYSROOT` or `PATH`. The mise install of Lean is off the same
+way. A Lean run elaborates the package's code and runs `lake setup-file` in the
+package. That writes `.lake/` and may fetch the package's dependencies, so run
+it on a scratch copy of the package unless the user approves it in place.
+An elan `lean` shim may download the pinned toolchain by itself. The package's
+lakefile and native code run, so chart only trusted packages. Always pass
+`--out` in task-owned scratch. Rendering per `references/render.md` needs
+`pele@1.9.0` from npm; install it only with approval, in task-owned scratch
+outside the repository and the plugin. The statechart test suite is not
 shipped. Keep specs, configs, views, and `--out` folders in task-owned scratch.
 View modules are executable code, so review them and their imports before
 running them.

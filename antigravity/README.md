@@ -7,7 +7,7 @@ agy plugin install ./antigravity
 agy plugin list --json
 ```
 
-Expect plugin `pstack` with 57 skills (56 pinned plus pstack-harness-adapter) and six agents. In the App or IDE, you can
+Expect plugin `pstack` with 58 skills (57 pinned plus pstack-harness-adapter) and six agents. In the App or IDE, you can
 instead copy this entire directory into `<project>/.agents/plugins/pstack/`
 for one workspace, or `~/.gemini/config/plugins/pstack/` for all workspaces.
 Do not merge with an existing pstack directory without reviewing its changes.

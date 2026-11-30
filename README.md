@@ -1,6 +1,6 @@
 # Pstack ports
 
-Pstack's 56 engineering skills and 22 playbooks, packaged for
+Pstack's 57 engineering skills and 22 playbooks, packaged for
 [Amp](amp/README.md), [Antigravity](antigravity/README.md), and
 [OpenCode V2](opencode/README.md). The Antigravity and OpenCode ports each add a
 harness adapter and six native agent roles. The Amp port is a directory plugin
@@ -71,8 +71,8 @@ The local runner must be available for the scheduled run.
 
 ## Sources and limits
 
-Based on Lauren Tan's pstack 0.15.46 at
-[cursor/plugins revision 0b46ec3](https://github.com/cursor/plugins/tree/0b46ec399d55f2829e88822998f53b84944837d3/pstack),
+Based on Lauren Tan's pstack 0.15.49 at
+[cursor/plugins revision 4d5593e](https://github.com/cursor/plugins/tree/4d5593ed7f5d978ab643800443aad3d8c131d289/pstack),
 seeded from the reviewed Amp port at
 [amp-plugins revision 620fcf1](https://github.com/dinhtungdu/amp-plugins/commit/620fcf1420fb97c3f5685f6124de8e9136a222d5).
 The skill bodies remain verbatim. Resources retain that port's script safety

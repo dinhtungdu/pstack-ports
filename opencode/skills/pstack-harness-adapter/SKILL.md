@@ -34,7 +34,7 @@ If none is available, use native tools and the documented SKILL.md format.
 Keep the requested draft, test, iterate, and description-optimization steps.
 Report any evaluation capability the active tools cannot provide.
 
-The 56 pinned skill bodies and 23 playbooks are preserved, alongside the
+The 57 pinned skill bodies and 23 playbooks are preserved, alongside the
 generated pstack-harness-adapter skill. Cursor setup-pstack,
 make-bot-ui, Benny automation, Custom Modes, and team-kit are excluded.
 Skip their routes and upstream installation links. Do not invent placeholders.
@@ -132,7 +132,14 @@ Node 22.18 to 22.x or 23.6 or later, Bun 1.1.5 or later, or Deno 2. Model
 checking requires Java 11 or later and TLC (`tla2tools.jar`). The first-run mise
 install of Java and TLC is disabled by default, overriding the upstream skill
 text. Use provisioned TLA2TOOLS and JAVA paths, or approve the downloads before
-setting PSTACK_ALLOW_INSTALL=1 for one command. Rendering per
+setting PSTACK_ALLOW_INSTALL=1 for one command. Lean 4 charts need Lean and
+Lake v4.34.1 from LEAN_SYSROOT or PATH. The mise install of Lean is disabled the
+same way. A Lean run elaborates the package's code and runs `lake setup-file` in
+the package, which writes `.lake/` and may fetch its dependencies; run it on a
+scratch copy of the package unless the user approves it in place, and always
+pass `--out` in task-owned scratch. An elan `lean` shim may download the pinned
+toolchain by itself. The package's lakefile and native code run, so chart only
+trusted packages. Rendering per
 `references/render.md` requires `pele@1.9.0` from npm; install it only with
 approval, in task-owned scratch outside the repository and the plugin cache. The
 script tests need `fast-check` and download Pele, Mermaid, and jsdom into

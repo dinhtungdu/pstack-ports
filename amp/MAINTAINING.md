@@ -112,6 +112,13 @@ names the thread where it was learned.
 - Upstream's statechart installs about 305 MB of Java and TLC through mise on
   first run, and its tests call the installers when imported. Hence the install
   gate patch and the dropped test suite. (0.15.32 and 0.15.36 updates)
+- Each new installer path needs its own gate. In 0.15.49 the Lean path in
+  `scripts/lean/run.ts` ran its own `mise install` of Lean, which the TLC gate
+  did not cover, so it got a second patch and a test case. (0.15.49 update)
+- To add a new upstream skill, add its name to `upstream-bodies.json` and write
+  `upstream/skills/<name>/SKILL.md` with only `name` and `description` in the
+  frontmatter, then stage again. Staging fills in the body, description, and
+  hash. (0.15.49 update)
 - Rebuild after every edit. A safety test once failed only because the bundle
   was stale. (0.15.32 update)
 - Use Node scripts, not `sed`, for checks. A body check written for GNU `sed`
