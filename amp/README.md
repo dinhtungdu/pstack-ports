@@ -1,7 +1,7 @@
 # pstack for Amp
 
 Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack)
-engineering workflows and principles, ported from Cursor to Amp. It registers 57
+engineering workflows and principles, ported from Cursor to Amp. It registers 58
 skills named `pstack:<name>`. The skill bodies are upstream's text, unchanged.
 It is built in [pstack-ports](https://github.com/dinhtungdu/pstack-ports), whose README names the upstream
 version and commit.
@@ -15,7 +15,7 @@ your message makes the agent load that skill.
 Only 14 skills are in the skill list every thread sees, the ones an agent should
 pick from the situation alone: poteto-mode, poteto-help, how, why, teach,
 recall, tdd, unslop, technical-writing, typescript-best-practices,
-benchmark-checklist, blast-radius, interrogate, and statechart. The other 43,
+benchmark-checklist, blast-radius, interrogate, and statechart. The other 44,
 including every `principle-*` leaf, load by name when a skill or you name them.
 Upstream hides them the same way in Cursor.
 

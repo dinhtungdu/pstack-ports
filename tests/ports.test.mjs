@@ -15,8 +15,8 @@ const roles = JSON.parse(await read('agents.json'))
 const adapterId = 'pstack-harness-adapter'
 const skillIds = [...names, adapterId].sort()
 
-test('both bundles preserve all 57 pinned bodies, the harness adapter skill, and complete skill resources', async () => {
-  assert.equal(names.length, 57)
+test('both bundles preserve all 58 pinned bodies, the harness adapter skill, and complete skill resources', async () => {
+  assert.equal(names.length, 58)
   const sourceFiles = (await readdir(resolve(root, 'upstream/skills'), { recursive: true, withFileTypes: true }))
     .filter(entry => entry.isFile())
     .map(entry => resolve(entry.parentPath, entry.name).slice(resolve(root, 'upstream/skills').length + 1))

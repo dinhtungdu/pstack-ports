@@ -1,6 +1,6 @@
 # Pstack ports
 
-Pstack's 57 engineering skills and 22 playbooks, packaged for
+Pstack's 58 engineering skills and 22 playbooks, packaged for
 [Amp](amp/README.md), [Antigravity](antigravity/README.md), and
 [OpenCode V2](opencode/README.md). The Antigravity and OpenCode ports each add a
 harness adapter and six native agent roles. The Amp port is a directory plugin
@@ -71,8 +71,8 @@ The local runner must be available for the scheduled run.
 
 ## Sources and limits
 
-Based on Lauren Tan's pstack 0.15.49 at
-[cursor/plugins revision 4d5593e](https://github.com/cursor/plugins/tree/4d5593ed7f5d978ab643800443aad3d8c131d289/pstack),
+Based on Lauren Tan's pstack 0.15.51 at
+[cursor/plugins revision aa9d1df](https://github.com/cursor/plugins/tree/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack),
 seeded from the reviewed Amp port at
 [amp-plugins revision 620fcf1](https://github.com/dinhtungdu/amp-plugins/commit/620fcf1420fb97c3f5685f6124de8e9136a222d5).
 The skill bodies remain verbatim. Resources retain that port's script safety
@@ -91,11 +91,11 @@ Guidelines consulted on 2026-10-19:
   [agent configuration](https://github.com/anomalyco/opencode/blob/815de9950b205cd734c9962c4629b07d3b83ee07/packages/core/src/config/plugin/agent.ts),
   and [subagent parameters](https://github.com/anomalyco/opencode/blob/815de9950b205cd734c9962c4629b07d3b83ee07/packages/core/src/tool/plugin/subagent.ts).
 
-Antigravity CLI 1.4.1 passes strict plugin validation and discovers all 57 skills
+Antigravity CLI 1.4.1 passes strict plugin validation and discovers all 58 skills
 and six agents after an isolated native install. Its validator also accepts
 installed agents after applying flash and pro routing settings. These checks
 do not invoke a model or prove App delegation. OpenCode V2 2.0.32 and 2.2.5 load
-all 57 skills and six agents in an isolated server. Their native configuration
+all 58 skills and six agents in an isolated server. Their native configuration
 keeps model, variant, system prompt, disabled-agent, and permission overrides.
 Run this check with `OPENCODE_V2_BIN=/absolute/path/to/v2/opencode npm test`.
 On 2.2.5, a native per-agent model and variant override were applied to subagent
